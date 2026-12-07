@@ -1666,6 +1666,16 @@ function renderStory() {
         <button class="btn-primary" id="openShareMainBtn">生成朋友圈 9:16 高清分享卡</button>
         ${fin.share_reel_available ? `<a class="btn-secondary" href="${esc(fin.share_reel)}" download>保存年度竖屏短视频（MP4）</a>` : ''}
       </div>
+      <div style="margin:20px auto 0;max-width:460px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,163,89,0.32);text-align:left;font-size:12px;line-height:1.55;color:rgba(242,239,233,0.85);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span style="font-weight:700;">想做一份你的同款年度长卷？</span>
+          <a href="https://github.com/modelzen/what-i-did-this-year" target="_blank" rel="noopener noreferrer" style="color:#D4A359;text-decoration:none;border-bottom:1px solid rgba(212,163,89,0.45);font-family:Menlo,monospace;font-size:11px;">modelzen/what-i-did-this-year ↗</a>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.1);">
+          <code style="font-family:Menlo,monospace;font-size:11px;color:#F2EFE9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">npx skills@latest add modelzen/what-i-did-this-year</code>
+          <button type="button" onclick="(function(b){var c='npx skills@latest add modelzen/what-i-did-this-year';if(navigator.clipboard)navigator.clipboard.writeText(c);b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1600);})(this)" style="padding:3px 9px;border-radius:6px;border:1px solid rgba(212,163,89,0.5);background:rgba(212,163,89,0.16);color:#D4A359;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">复制</button>
+        </div>
+      </div>
     </section>
   `);
 
@@ -2145,6 +2155,18 @@ async function generateCardDataUrl(cardId) {
     ctx.fillStyle = 'rgba(242,239,233,0.68)';
     ctx.font = '30px "PingFang SC", sans-serif';
     ctx.fillText(STORY.finale?.signoff || '', 148, 1546);
+
+    // Fixed open-source Skill attribution colophon
+    ctx.fillStyle = 'rgba(212,163,89,0.10)';
+    ctx.fillRect(108, 1618, 864, 118);
+    ctx.strokeStyle = 'rgba(212,163,89,0.42)';
+    ctx.strokeRect(108, 1618, 864, 118);
+    ctx.fillStyle = '#D4A359';
+    ctx.font = '600 24px Menlo, "PingFang SC", monospace';
+    ctx.fillText('同款开源 Skill · github.com/modelzen/what-i-did-this-year', 142, 1664);
+    ctx.fillStyle = 'rgba(242,239,233,0.82)';
+    ctx.font = '22px Menlo, monospace';
+    ctx.fillText('$ npx skills@latest add modelzen/what-i-did-this-year', 142, 1708);
   }
 
   const url = canvas.toDataURL('image/png');

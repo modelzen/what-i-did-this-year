@@ -63,24 +63,26 @@ Stage 5 · V1 → Audit → V2 & Delivery — Build V1 HTML → screenshot deskt
 
 ### 2. Data Sources, Tools & Dependencies
 
-**Nothing is collected unless you explicitly select it.** Whenever a selected source requires a CLI install or permission, the agent explains the requirement, risk, and zero-install alternative first—never installing silently.
+- **Skip anything you don't want**—nothing is touched unless you opt in.
+- **Want a chapter without granting permissions or installing tools?** Just share screenshots, photos, or copied text following the rightmost column.
+- Whenever a selected source needs a CLI or permission, the agent explains the requirement and risk first—never installing silently.
 
-| Data Source | Collection Method & Tool / Dependency | Optional Install Command | Zero-Risk / Zero-Install Alternative |
+| Data Source | Auto Collection (Optional) | Optional Install Command | Manual Input (No Auth / No Install) |
 | :--- | :--- | :--- | :--- |
-| **Apple Photos & Videos** (`photos`) | Bundled `scripts/collect_local.py` (macOS `osascript` or read-only `Photos.sqlite`; exports only 15–28 chosen highlights) | Built into macOS (permission prompt) | Skip, or drop 15–28 photos directly into chat / folder |
-| **AI Agent Logs** (`ai_agents`) | Bundled `scripts/collect_local.py` read-only scan of Claude Code / Codex / Antigravity / Cursor / WorkBuddy logs (auto-redacts secrets) | Zero external dependencies | Skip, or paste screenshots / stats |
-| **Apple Notes** (`notes`) | Bundled `scripts/collect_local.py` local read-only (skips locked & sensitive folders) | Built into macOS (permission prompt) | Skip, or paste selected notes into chat |
-| **Browser History** (`browser`) | Bundled `scripts/collect_local.py` copies SQLite to temp file before read-only domain/hour stats (Chrome/Arc/Edge/Brave/Safari) | Zero external dependencies | Simply leave unchecked |
-| **GitHub** (`github`) | Bundled `scripts/collect_local.py` via official GitHub CLI (`gh`) read-only GraphQL | `brew install gh` (Win: `winget install GitHub.cli`) → `gh auth login` | Skip, or send your GitHub heatmap screenshot + top repos |
-| **Feishu / Lark** (`feishu`) | Official [`@larksuite/cli`](https://github.com/larksuite/cli) (`lark-cli`) read-only calendar/docs/meetings/tasks summary | `npm install -g @larksuite/cli@latest` → `lark-cli config init` → `lark-cli auth login --recommend` (optional skills: `npx skills@latest add larksuite/cli`) | Skip, or paste key projects / screenshots into chat |
-| **WeChat Moments & Chats** (`wechat`) | **Default: screenshot/text import (no tool needed!).**<br>Optional advanced: third-party [`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills) local DB parser | Not installed by default; opt-in manual install only after risk review: `npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault` | ⭐ **Recommended default**: send long screenshots / selected posts / copied text directly to the agent |
-| **Apple Health** (`apple_health`) | Bundled `scripts/collect_local.py` streaming offline parser for official iPhone `export.zip` | Zero external dependencies | Skip, or share Apple Health summary screenshots |
-| **Weibo / Bilibili / Douban / WeRead / NetEase Music** | Read-only extraction via **any browser automation tool already available** in your agent environment (never forces a specific browser, never asks for passwords) | None required | ⭐ **Zero-tool fallback**: share app recap screenshots, playlist/bookmark screenshots, or copied text |
-| **YouTube** (`youtube`) | Google Takeout `watch-history.json`, or existing logged-in browser read-only | None required | Skip, or share history/subscription screenshots |
-| **Offline Memories** (`manual`) | Freeform stories, photos & clips added in Stage 3 | Zero dependencies | — |
-| **Optional `ffmpeg`** | Only for generating the bonus 9:16 MP4 highlight reel (**not required** for HTML or PNG/GIF export) | `brew install ffmpeg` | Skip cleanly; HTML & PNG/GIF export work without it |
+| **Apple Photos & Videos** (`photos`) | Bundled `scripts/collect_local.py` scans metadata locally and exports only 15–28 chosen highlights | Built into macOS (permission prompt) | Drop 15–28 favorite photos directly into chat |
+| **AI Agent Logs** (`ai_agents`) | Bundled `scripts/collect_local.py` read-only scan of Claude Code / Codex / Antigravity / Cursor / WorkBuddy logs (auto-redacts secrets) | Zero external dependencies | Share usage screenshots or list the AI tools you used most |
+| **Apple Notes** (`notes`) | Bundled `scripts/collect_local.py` local read-only (skips locked & sensitive folders) | Built into macOS (permission prompt) | Paste a few notes you'd like to feature into chat |
+| **Browser History** (`browser`) | Bundled `scripts/collect_local.py` copies SQLite to temp file before read-only domain/hour stats (Chrome/Arc/Edge/Brave/Safari) | Zero external dependencies | Privacy-sensitive—simply leave unchecked if you'd rather skip |
+| **GitHub** (`github`) | Bundled `scripts/collect_local.py` via official GitHub CLI (`gh`) read-only GraphQL | `brew install gh` (Win: `winget install GitHub.cli`) → `gh auth login` | Send a screenshot of your contribution graph + top repo names |
+| **Feishu / Lark** (`feishu`) | Official [`@larksuite/cli`](https://github.com/larksuite/cli) (`lark-cli`) read-only calendar/docs/meetings/tasks summary | `npm install -g @larksuite/cli@latest` → `lark-cli config init` → `lark-cli auth login --recommend` (optional skills: `npx skills@latest add larksuite/cli`) | Paste your key projects, recap bullets, or redacted screenshots |
+| **WeChat Moments & Chats** (`wechat`) | **Screenshots recommended by default (no tool needed!).**<br>Optional advanced: third-party [`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills) local DB parser | Not installed by default; opt-in manual install only after risk review: `npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault` | ⭐ **Recommended**: send long screenshots, selected posts, or copied text directly into chat |
+| **Apple Health** (`apple_health`) | Bundled `scripts/collect_local.py` streaming offline parser for official iPhone `export.zip` | Zero external dependencies | Send Apple Health yearly step / workout summary screenshots |
+| **Weibo / Bilibili / Douban / WeRead / NetEase Music** | Read-only extraction via **any browser automation tool already available** in your agent environment (never forces a specific browser, never asks for passwords) | None required | ⭐ **Easiest**: send app year-in-review screenshots, liked playlists, or profile screenshots |
+| **YouTube** (`youtube`) | Google Takeout `watch-history.json`, or existing logged-in browser read-only | None required | Share watch history or favorite channel screenshots |
+| **Offline Memories** (`manual`) | Freeform stories, photos & clips added in Stage 3 | Zero dependencies | Tell your stories or drop photos/clips directly into chat |
+| **Optional `ffmpeg`** | Only for generating the bonus 9:16 MP4 highlight reel (**not required** for HTML or PNG/GIF export) | `brew install ffmpeg` | Not needed for the interactive webpage or PNG/GIF export (only skips MP4) |
 
-> **Simple rule**: Uncomfortable with any source or tool? Just leave it unchecked—or feed screenshots, copied text, or official exports directly to your agent.
+> **In short**: Skip any source you're not comfortable with—or simply drop screenshots and copied text into chat to build the same chapters with zero setup.
 
 ---
 

@@ -63,24 +63,26 @@ Stage 5 双轮自审与交付   ── 产出 V1 定制 HTML → 桌面 1440×90
 
 ### 2. 支持采集哪些数据源、靠什么工具/依赖？
 
-**所有数据源均为按需自选，不勾就不碰。** 任何需要额外安装 CLI 或开启系统权限的项，Agent 都会**先讲清用途与风险、等你同意后再动手，绝不静默安装**。
+- **想跳过哪个来源，不勾选就不会碰**；
+- **想放进总结、但又不想授权或装工具？** 按最右列**直接发截图、拖照片或贴文字给 Agent**，同样能做出高质量分幕；
+- 凡是涉及装 CLI 或开系统权限的项，Agent 都会**先讲清用途和风险、等你同意后再动手，绝不静默安装**。
 
-| 数据源 | 采集方式与所需工具 / 依赖 | 缺失时如何安装（按需） | 零风险 / 零安装替代法 |
+| 数据源 | 自动采集方式（可选） | 缺失时如何安装（按需） | 不想授权/装工具？直接这样给 |
 | :--- | :--- | :--- | :--- |
-| **Apple 照片与视频**（`photos`） | 内置 `scripts/collect_local.py`（通过 macOS `osascript` 或本机只读 `Photos.sqlite` 先扫元数据，选定 15–28 张高光图后才导出） | 无需装软件，首次在弹窗点允许 | 不选，或直接把 15–28 张精选照片拖给 Agent |
-| **AI Agent 本地记录**（`ai_agents`） | 内置 `scripts/collect_local.py` 只读扫描 Claude Code / Codex / Antigravity / Cursor / WorkBuddy 本地会话目录（自动过滤密钥） | 零外部依赖 | 不选，或直接发统计截图 / 口述常用工具 |
-| **Apple Notes 备忘录**（`notes`） | 内置 `scripts/collect_local.py` 本机只读（自动跳过上锁笔记与疑似密码/证件夹） | 无需装软件，首次在弹窗点允许 | 不选，或复制几篇想展示的文字给 Agent |
-| **浏览器历史**（`browser`） | 内置 `scripts/collect_local.py` 复制 Chrome / Arc / Edge / Brave / Safari SQLite 副本后只读统计域占比与高峰时段 | 零外部依赖（Safari 需完全磁盘访问，未授权自动跳过） | 直接不选即可 |
-| **GitHub**（`github`） | 内置 `scripts/collect_local.py` 调用官方 GitHub CLI（`gh`）做只读 GraphQL 查询 | `brew install gh`（Win：`winget install GitHub.cli`）→ `gh auth login` | 不选，或直接发 GitHub 主页热力图截图 + 代表仓库名 |
-| **飞书**（`feishu`） | 调用官方飞书 CLI [`@larksuite/cli`](https://github.com/larksuite/cli)（`lark-cli`）做只读拉取（日历、文档、会议、任务等脱敏摘要） | `npm install -g @larksuite/cli@latest` → `lark-cli config init` → `lark-cli auth login --recommend`（可选装 Skills：`npx skills@latest add larksuite/cli`） | 不选，或直接把今年关键项目清单、飞书截图或复盘要点发给 Agent |
-| **微信与朋友圈**（`wechat`） | **默认推荐直接截图喂料，无需任何工具！**<br>进阶自愿可选：第三方 Skill [`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills) 本地只读解析 | 默认不装；进阶用户知悉风险后自愿手动安装：`npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault` | ⭐ **默认推荐**：直接把想展示的朋友圈长截图 / 单条截图或复制的文案发给 Agent |
-| **iPhone 健康**（`apple_health`） | 内置 `scripts/collect_local.py` 流式离线解析 iPhone 官方「健康」App 导出的 `export.zip` | 零外部依赖（AirDrop 传到电脑即可） | 不选，或直接发健康 App 年度总结截图 |
-| **微博 / B 站 / 豆瓣 / 微信读书 / 网易云** | 使用你当前 Agent 环境**已有的任意浏览器控制工具**（内置 browser、Playwright、Chrome DevTools MCP、Puppeteer 等，不绑死特定浏览器）在已登录页面**纯只读**提取 | 无需额外强装特定浏览器 | ⭐ **零依赖万能法**：直接发各 App 年度报告截图、红心歌单/收藏夹/主页长截图或复制文字给 Agent |
-| **YouTube**（`youtube`） | 优先导入 Google Takeout 官方导出的 `watch-history.json`，或用已有已登录浏览器只读提取 | 无需装软件 | 不选，或发观看记录 / 订阅截图 |
-| **线下自由补充**（`manual`） | Stage 3 直接在对话里补充照片、短视频、旅行与年度转折点 | 零依赖 | — |
-| **可选工具：`ffmpeg`** | 仅用于额外合成 `9:16` 年度快剪 MP4；**生成互动网页与 PNG/GIF 导出台完全不需要** | `brew install ffmpeg` | 不装完全不影响主流程，自动跳过 MP4 |
+| **Apple 照片与视频**（`photos`） | 内置 `scripts/collect_local.py` 只读扫描元信息，挑出 15–28 张高光图后才导出 | 无需装软件，首次点系统弹窗允许 | 把 15–28 张精选照片直接拖进对话 |
+| **AI Agent 本地记录**（`ai_agents`） | 内置 `scripts/collect_local.py` 本机只读统计 Claude Code / Codex / Antigravity / Cursor / WorkBuddy 对话记录（自动过滤密钥） | 零外部依赖 | 发一张用量截图，或口述今年最常用的几个 AI |
+| **Apple Notes 备忘录**（`notes`） | 内置 `scripts/collect_local.py` 本机只读（自动跳过上锁笔记与疑似密码/证件夹） | 无需装软件，首次点系统弹窗允许 | 复制几段想放进总结的笔记发进对话 |
+| **浏览器历史**（`browser`） | 内置 `scripts/collect_local.py` 复制 Chrome / Arc / Edge / Brave / Safari 本地记录副本后，只读统计站点占比与高峰时段 | 零外部依赖（Safari 需完全磁盘访问，未授权自动跳过） | 隐私较敏感，不想提供直接跳过即可 |
+| **GitHub**（`github`） | 内置 `scripts/collect_local.py` 调用官方 GitHub CLI（`gh`）做只读 GraphQL 查询 | `brew install gh`（Win：`winget install GitHub.cli`）→ `gh auth login` | 发一张主页贡献绿格截图 + 几个代表仓库名 |
+| **飞书**（`feishu`） | 调用官方飞书 CLI [`@larksuite/cli`](https://github.com/larksuite/cli)（`lark-cli`）只读拉取日历、文档、会议、任务等脱敏摘要 | `npm install -g @larksuite/cli@latest` → `lark-cli config init` → `lark-cli auth login --recommend`（可选装 Skills：`npx skills@latest add larksuite/cli`） | 把今年的关键项目清单、复盘要点或脱敏截图发进对话 |
+| **微信与朋友圈**（`wechat`） | **默认不走工具，推荐直接发截图！**<br>进阶自愿可选：第三方 Skill [`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills) 本地只读解析 | 默认不装；知悉风险后自愿手动安装：`npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault` | ⭐ **最推荐**：把想放进总结的朋友圈长截图 / 单条截图或文案直接发进对话 |
+| **iPhone 健康**（`apple_health`） | 内置 `scripts/collect_local.py` 离线解析 iPhone 官方「健康」App 导出的 `export.zip` | 零外部依赖（AirDrop 传到电脑即可） | 直接发「健康」App 年度步数 / 运动总结截图 |
+| **微博 / B 站 / 豆瓣 / 微信读书 / 网易云** | 用你当前 Agent 环境**已有的任意浏览器工具**（内置 browser / Playwright / Chrome DevTools MCP / Puppeteer 等）在已登录页面**纯只读**提取 | 无需额外强装特定浏览器 | ⭐ **最省事**：直接发各 App 年度报告截图、红心歌单或主页长截图 |
+| **YouTube**（`youtube`） | 优先导入 Google Takeout 官方导出的 `watch-history.json`，或用已有已登录浏览器只读提取 | 无需装软件 | 发观看历史或常看频道截图 |
+| **线下自由补充**（`manual`） | Stage 3 直接在对话里补充照片、短视频、旅行与年度转折点 | 零依赖 | 直接在对话里口述故事、拖入照片或短视频 |
+| **可选工具：`ffmpeg`** | 仅用于额外合成 `9:16` 年度快剪 MP4；**做互动网页和 PNG/GIF 导出台完全不需要** | `brew install ffmpeg` | 不用装也能完整生成网页与 PNG / GIF（仅跳过 MP4） |
 
-> **一句话原则：觉得某个源有风险或不方便，直接不选就行；或者用截图、复制粘贴、官方导出文件直接喂给 Agent，同样能做出高质量分幕。**
+> **一句话总结**：不想碰的源直接跳过；想要某块内容但不想授权或装工具，直接发截图或复制文字喂给 Agent 就行。
 
 ---
 

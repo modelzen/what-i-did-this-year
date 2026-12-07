@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "year": 2026,
+    "author": "林默",
+    "edition": "public",
+    "generated_at": "2026-12-03",
+    "sources_used": ["photos", "ai_agents", "github", "feishu", "notes", "browser", "apple_health", "douban"]
+  },
+  "hero": {
+    "eyebrow": "2026 · WHAT I DID THIS YEAR",
+    "title": "写完两轮代码，顺便去六座城吃了顿宵夜",
+    "subtitle": "从一月的冷雨到十二月的海风，屏幕和登机牌各占一半。",
+    "cover_media": null,
+    "video_loop": null,
+    "highlights": [
+      { "value": "6", "unit": "座城", "label": "跨城停留" },
+      { "value": "1,482", "unit": "次", "label": "代码与 AI 协作" },
+      { "value": "2,140", "unit": "km", "label": "年度步行" }
+    ]
+  },
+  "home_base": {
+    "name": "深圳",
+    "lat": 22.5431,
+    "lon": 114.0579
+  },
+  "chapters": [
+    {
+      "id": "ch-01",
+      "index": "01",
+      "month_label": "01 — 02 月",
+      "date_anchor": "2026-01-24",
+      "location": { "name": "深圳", "lat": 22.5431, "lon": 114.0579 },
+      "title": "开年把旧项目拆了重装",
+      "narrative": "一月下过两天冷雨。白天在飞书里对齐需求，晚上回家对着终端改调度脚本。最晚一次提交在凌晨两点十七分，窗外楼下炒粉摊刚好收档。",
+      "quote": "花了半天优化启动速度，最后发现拖慢节奏的是我自己总想多加一个按钮。",
+      "quote_source": "Apple Notes · 02.09",
+      "media": [
+        { "file": null, "type": "image", "caption": "2026.01.24 · 深夜书桌与双屏光标" }
+      ],
+      "telemetry": [
+        { "label": "GitHub", "value": "114 commits" },
+        { "label": "AI 深夜局", "value": "02:17 最晚" }
+      ]
+    },
+    {
+      "id": "ch-02",
+      "index": "02",
+      "month_label": "03 月",
+      "date_anchor": "2026-03-14",
+      "location": { "name": "成都", "lat": 30.5728, "lon": 104.0668 },
+      "title": "出差四天，后两天全在找面馆",
+      "narrative": "出发前一周连开十八场评审会，飞机落地双流才把电脑合上。在巷子里吃了一碗红油铺盖面，辣得直喝豆奶，顺手把积了半个月的未读消息全标已读。",
+      "quote": "出差最好的瞬间，是改完最后一页文档后发现外面天还没黑。",
+      "quote_source": "朋友圈 · 03.16",
+      "media": [
+        { "file": null, "type": "image", "caption": "2026.03.15 · 锦江夜色与巷口灯牌" }
+      ],
+      "telemetry": [
+        { "label": "步行峰值", "value": "21,840 步" },
+        { "label": "代码提交", "value": "0 commits" }
+      ]
+    },
+    {
+      "id": "ch-03",
+      "index": "03",
+      "month_label": "07 月",
+      "date_anchor": "2026-07-14",
+      "location": { "name": "京都", "lat": 35.0116, "lon": 135.7681 },
+      "title": "断网五天，鸭川边坐到太阳落山",
+      "narrative": "年中请了五天年假，把手机通知全关了。傍晚在鸭川边喝完两罐冰麦茶，看对面一群中学生练吹小号。那五天没写一行代码，相册却多了四百多张底片。",
+      "quote": "原来人可以连续五天不打开终端，也不会少一块肉。",
+      "quote_source": "Apple Notes · 07.16",
+      "media": [
+        { "file": null, "type": "image", "caption": "2026.07.14 · 鸭川傍晚 18:42" }
+      ],
+      "telemetry": [
+        { "label": "快门数", "value": "412 张" },
+        { "label": "日均步行", "value": "16.4 km" }
+      ]
+    },
+    {
+      "id": "ch-04",
+      "index": "04",
+      "month_label": "09 — 11 月",
+      "date_anchor": "2026-09-18",
+      "location": { "name": "上海", "lat": 31.2304, "lon": 121.4737 },
+      "title": "秋天一口气把新工具推上线",
+      "narrative": "九月飞上海跑完客户演示，回来连着三周每天和 Claude Code、Codex 轮班磨细节。发布当晚拉着朋友去楼下吃了顿生腌，聊完项目聊到十一点。",
+      "quote": "今晚要是没事，我就是免疫生腌的男人；要是有事，就是明天不用开早会的男人。",
+      "quote_source": "朋友圈 · 09.20",
+      "media": [
+        { "file": null, "type": "image", "caption": "2026.09.18 · 上线当晚的街角路灯" }
+      ],
+      "telemetry": [
+        { "label": "年度高峰", "value": "单日 42 次提交" },
+        { "label": "AI 协作", "value": "68 轮长会话" }
+      ]
+    }
+  ],
+  "heatmap": {
+    "title": "365 天的活跃心跳",
+    "summary": "三月和九月最密，七月中旬整整空了五天，刚好坐在京都河边发呆。",
+    "peak_day": { "date": "2026-09-18", "note": "新版本发布日，单日 42 次提交加 86 张现场照" },
+    "quiet_day": { "date": "2026-07-14", "note": "断网看夕阳，零代码零会议" },
+    "days": [
+      { "date": "2026-01-24", "level": 3, "note": "凌晨两点改完调度脚本" },
+      { "date": "2026-03-14", "level": 4, "note": "飞抵成都，日走两万步" },
+      { "date": "2026-07-14", "level": 1, "note": "京都鸭川发呆日" },
+      { "date": "2026-09-18", "level": 4, "note": "全年最忙的一天，版本上线" }
+    ]
+  },
+  "shelf": {
+    "title": "今年塞进脑子里的东西",
+    "subtitle": "点开卡片背面，看当时随手记下的那一句。",
+    "items": [
+      {
+        "kind": "电影 · 豆瓣",
+        "front": "《低俗小说》重看",
+        "meta": "2026.04 · ★★★★★",
+        "back": "又看了一遍开头关于法国麦当劳的废话。越一本正经聊蠢事越好看。"
+      },
+      {
+        "kind": "书籍 · 微信读书",
+        "front": "《在细雨中呼喊》",
+        "meta": "2026.07 · 飞机读完",
+        "back": "越荒唐的事写得越平淡，反而比用力喊疼厉害得多。"
+      },
+      {
+        "kind": "B站 · 高频频道",
+        "front": "深夜修表与木工视频",
+        "meta": "2026 全年 · 47 次",
+        "back": "写代码卡住时就看别人打磨齿轮，莫名管用。"
+      },
+      {
+        "kind": "单曲 · 网易云",
+        "front": "夜间通勤单曲循环",
+        "meta": "2026.10 · 红心歌单",
+        "back": "回程地铁三站路，刚好够听完一遍副歌。"
+      }
+    ]
+  },
+  "finale": {
+    "title": "这一年跑完的路线",
+    "summary": "大部分时间还是坐在同一张椅子上，屏幕里的项目换了两轮，中间插了几次临时起意的出逃。",
+    "persona_tag": "深夜工具人 × 临时出逃者",
+    "signoff": "2026 记完了，明年继续。",
+    "share_reel": null
+  },
+  "share_cards": {
+    "cover_line": "六座城，两轮重写，和几次临时起意的出逃。",
+    "footprint_note": "从深圳出发，全年经过几个熟悉又陌生的坐标，最远飞去京都发了五天呆。",
+    "creator_note": "白天开会写文档，半夜和 AI 改代码，两头都没耽误吃宵夜。",
+    "shelf_note": "看了二十多部片子，飞机上翻完几本薄书，收藏夹里攒了一堆还没学的教程。",
+    "closing_quote": "大部分日子其实挺平常的，挑出来的这几十个瞬间，刚好证明今年没白过。"
+  },
+  "fact_lock": [
+    "示例文件：仅用于验证 render_html.py 与 check_copy.py 端到端管线"
+  ]
+}

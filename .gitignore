@@ -1,0 +1,15 @@
+# Personal collected data & generated outputs (never commit personal data)
+runs/
+*.sqlite
+*.db
+*.zip
+export.xml
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/

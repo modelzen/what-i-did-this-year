@@ -192,7 +192,7 @@ python3 <SKILL_DIR>/scripts/optimize_media.py \
    - 在同一条交付回复末尾问一句：
      > 「本地版已经自审打磨完可以直接预览啦！如果你想在**手机上同步点开看效果**、或者拿个链接之后发给朋友，要不要顺手帮你**发布到飞书妙搭**？（不用飞书的话，也可以选 GitHub Pages / Cloudflare Pages 等静态托管。）」
 3. **若用户选择发布到飞书妙搭**：
-   - 自动按需检查并引导配置 `lark-cli` 及飞书妙搭权限（`lark-cli auth login --domain apps`，参考 `lark-apps` Skill）；
+   - 自动按需检查并经用户同意后引导安装官方 [`@larksuite/cli`](https://github.com/larksuite/cli)（`npm install -g @larksuite/cli@latest` + `lark-cli config init` + `lark-cli auth login --domain apps`，可选配套 Skills：`npx skills@latest add larksuite/cli`）；
    - 将照片按新应用隔离存储规则重新上传为妙搭托管资源 URL（严禁跨 `app_id` 复用旧应用存储链接！主 HTML 控在 `~1–2 MB`），推代码、触发 `+release-create` 并轮询至 `status: "finished"`；
    - **线上真域复测（不可省略）**：发布完成后在真实妙搭运行域下核验图片 100% 无跨域污染（`safeTrue` 全绿）及模拟手机飞书 UA 下导出台真实 `data:image/...` 全屏保存台与慢节奏 GIF 生成正常；
    - 交付妙搭链接并**明确提醒**：

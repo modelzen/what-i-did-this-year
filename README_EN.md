@@ -2,125 +2,132 @@
 
 <p align="center">
   <strong>Turn your scattered year into a bespoke, cinema-grade scroll-choreographed interactive HTML showcase.</strong><br/>
-  <sub>Native desktop + mobile responsive · Pure-Canvas per-chapter HD PNG & calm looping GIF export studio · Zero default data sources, 100% local-first</sub>
+  <sub>Native desktop + mobile responsive · Pure-Canvas per-chapter HD PNG & calm GIF export studio · Zero default sources, 100% local-first</sub>
 </p>
 
 <p align="center">
+  <a href="https://my.feishu.cn/page/XfPEm0rpSdoZTHa1zOsc3qsDnEf"><strong>🎬 Live Demo</strong></a> ·
   <a href="./README.md">简体中文</a> ·
   <a href="#quick-install">Quick Install</a> ·
-  <a href="#opt-in-data-sources">Data Sources</a> ·
-  <a href="#key-highlights">Highlights</a> ·
-  <a href="#workflow">Workflow</a> ·
-  <a href="./SKILL.md">Full Skill Spec (v3.2)</a>
+  <a href="#workflow--data-collection">Workflow & Dependencies</a> ·
+  <a href="#what-gets-generated">What Gets Generated</a> ·
+  <a href="#privacy-risks--disclaimer">Risks & Disclaimer</a>
 </p>
 
 ---
 
 **`what-i-did-this-year`** is an open-source Agent Skill for AI coding agents (Claude Code, Codex, Antigravity, Cursor, OpenCode, etc.).
 
-Single-app year-in-review pages only see one silo of your life. This skill fuses the personal data sources you **explicitly opt into**—photos, AI coding sessions, GitHub commits, Feishu/Lark, browser history, Apple Notes, social feeds, music, videos, health stats, and offline stories—into a unified timeline, then directs your agent to craft a **standalone offline interactive cinema webpage** plus a **zero-permission per-chapter PNG & animated GIF export studio**.
+Single-app year-in-review cards only see one slice of your year. This skill combines the personal data sources you **explicitly opt into** into one cross-source timeline, then guides your agent to craft a **standalone offline interactive cinema HTML webpage** with a **per-chapter PNG & slow animated GIF export studio**.
+
+> **Live Demo**: 👉 [Explore a real generated 2026 showcase](https://my.feishu.cn/page/XfPEm0rpSdoZTHa1zOsc3qsDnEf) (desktop widescreen & mobile responsive; scroll to the finale to try the per-chapter PNG / GIF export studio)
 
 ---
 
 ## Quick Install
 
-### Option 1: Install via `skills` CLI (Recommended)
-
 ```bash
+# Recommended: install via skills CLI
 npx skills@latest add modelzen/what-i-did-this-year
-```
 
-Install globally or target a specific agent:
-
-```bash
-# Global install across all workspaces
+# Global install
 npx skills@latest add modelzen/what-i-did-this-year -g
 
-# Target a specific agent (e.g. claude-code / codex / cursor)
-npx skills@latest add modelzen/what-i-did-this-year -a claude-code
-```
-
-### Option 2: Manual `git clone`
-
-```bash
-# Shared .agents skills directory (Antigravity / Codex / multi-agent)
+# Or clone directly into your agent's skills directory
 git clone https://github.com/modelzen/what-i-did-this-year.git ~/.agents/skills/what-i-did-this-year
-
-# Or Claude Code
-git clone https://github.com/modelzen/what-i-did-this-year.git ~/.claude/skills/what-i-did-this-year
 ```
 
-> Works great standalone or inside Feishu via [Vonvon Bot](https://github.com/modelzen/vonvon-bot).
-
----
-
-## Usage
-
-Once installed, open your AI agent in any directory and ask:
+Then simply tell your AI agent:
 
 ```text
 Use what-i-did-this-year to build my 2026 annual interactive showcase
 ```
 
-The agent begins at **Stage 1** by asking only for the target year and which data sources you want to opt into—no unsolicited defaults, no premature style quizzes.
+> Also works inside Feishu via [Vonvon Bot](https://github.com/modelzen/vonvon-bot).
 
 ---
 
-## Key Highlights (v3.2)
+## Workflow & Data Collection
 
-- **Zero Default Data Sources & Local-First Privacy**
-  - Nothing is collected unless you explicitly opt in; empty selection stops cleanly.
-  - All collected slices stay locally under `runs/<YEAR>/`. Before installing any helper or reading local databases, the agent discloses requirements, risks, and zero-risk screenshot alternatives. Financial/payment accounts are excluded by default.
-- **Continuous Real-Photo Cinema Stage (Never a Rigid PPT Deck)**
-  - Single-stage damped scroll engine (`#cinemaStage` + `damp`) choreographs smooth spatial transitions.
-  - **Act 01** opens with a zero-photo deep generative particle canvas; **Act 02 through the Finale** each ride on a globally unique shallow-DOF user photo backdrop with strict anti-collision (`bg !== foreground`).
-  - Default-muted, click-free ambient Web Audio soundtrack with exponential fade-out and clean `AudioContext` teardown.
-- **Pixel-Faithful Native App Blueprints + Cross-Library Visual Remixing**
-  - **Tier 1 Native Recreations**: Dual-platform Feishu/Lark (desktop 4:3 three-pane ↔ mobile list/chat switch), Bilibili danmaku cinema (sky-zone anti-collision danmaku + 365-day energy bar), light-mode WeChat Moments vertical scroll feed, and native Weibo timeline—always using real photo avatars.
-  - **Dynamic Inspiration Hub**: Connects live + offline to [SpaceDesign](https://spacedesign.art) (`scripts/inspiration_hub.py`) with visual moodboard collage generation, supporting procedural 3D planets, seamless 3D S-curve 35mm film strips, brushed-metal Hi-Fi turntables, mechanical watches, 52×7 GitHub heatmaps, 2K shutter-gaze pauses, and offline interactive vector maps.
-- **De-AI Editorial Gate + Mandatory Art-Director V1 → Critique → V2 Loop**
-  - Every user-facing Chinese line passes deterministic verification (`scripts/check_copy.py`, 0 hard violations).
-  - Before delivery, the agent screenshots both desktop (`1440×900`) and mobile (`390×844` @ `3× DPR`), writes an honest `critique-v1.md` against 12 aesthetic redlines, fixes every issue in V2, and visually re-verifies before handing off.
-- **Full-Chapter HD PNG & Slow Animated GIF Export Studio (Pure Canvas 2D)**
-  - Multi-select any chapters with a prominent **Portrait (`3:4` / `9:16`) ↔ Landscape (`16:9`)** layout switcher that truly reflows each chapter.
-  - Built-in zero-dependency pure-JS **GIF89a encoder** (Median-Cut 255-color palette + 4×4 Bayer dithering + transparent-delta bounding-box LZW): rock-steady static backdrops + calm **`4.8s–6.0s` cinematic foreground animations** synced 1:1 with the live preview.
-  - **Mobile / Feishu / WeChat WebView Save Ready**: renders real `data:image/...` Data URIs (never dead `blob:` download links) and auto-opens a clean full-screen long-press save lightbox on mobile, with clipboard copy and Web Share API support.
-
----
-
-## Opt-In Data Sources
-
-- **Local Direct**: Apple Photos & Videos, AI Agent Logs (Claude Code / Codex / Antigravity / Cursor / WorkBuddy), Apple Notes, Browser History (Chrome / Arc / Edge / Brave / Safari), WeChat Moments & Chats (screenshot-first recommended)
-- **Work & Code**: Feishu / Lark (IM, Docs, Calendar, Meetings, OKR, Tasks), GitHub
-- **Social & Media**: Weibo, Douban, Bilibili, YouTube, WeRead, NetEase Cloud Music
-- **Health & Manual**: Apple Health export, plus freeform offline stories, photos, and videos
-
----
-
-## Workflow
+### 1. Five-Stage Pipeline
 
 ```text
-Stage 1: Opt-in source selection & transparent readiness checks
-Stage 2: Modular collection, timeline fusion & cross-source late-night / peak detective
-Stage 3: Open story intake (offline memories, extra media & redaction requests)
-Stage 4: Visual moodboard planning, act outline & deterministic de-AI copy gate
-Stage 5: V1 build -> 12-redline Art-Director critique -> V2 polish -> local preview (+ optional cloud publish)
+Stage 1 · Opt-in Selection & Check   — Ask ONLY target year + data sources (no defaults; empty stops).
+                                       Run check_env.py ONLY on selected sources; disclose tools, risks & screenshot fallbacks.
+Stage 2 · Collection & Detective     — Read-only local collection into runs/<YEAR>/raw/*.jsonl.
+                                       Run fuse_timeline.py for timeline fusion, city clusters, 365-day heatmap & late-night cross-source trace.
+Stage 3 · Open Story Intake          — Share a concise findings summary; let you add offline stories, extra photos & redactions.
+Stage 4 · Curation & De-AI Gate      — Run inspiration_hub.py for a visual moodboard; approve outline & redactions; pass check_copy.py (0 hard hits).
+Stage 5 · V1 → Audit → V2 & Delivery — Build V1 HTML → screenshot desktop (1440×900) & mobile (390×844) against 12 redlines → polish V2 → deliver.
 ```
+
+### 2. Data Sources, Tools & Dependencies
+
+**Nothing is collected unless you explicitly select it.** Whenever a selected source requires a CLI install or permission, the agent explains the requirement, risk, and zero-install alternative first—never installing silently.
+
+| Data Source | Collection Method & Tool / Dependency | Optional Install Command | Zero-Risk / Zero-Install Alternative |
+| :--- | :--- | :--- | :--- |
+| **Apple Photos & Videos** (`photos`) | Bundled `scripts/collect_local.py` (macOS `osascript` or read-only `Photos.sqlite`; exports only 15–28 chosen highlights) | Built into macOS (permission prompt) | Skip, or drop 15–28 photos directly into chat / folder |
+| **AI Agent Logs** (`ai_agents`) | Bundled `scripts/collect_local.py` read-only scan of Claude Code / Codex / Antigravity / Cursor / WorkBuddy logs (auto-redacts secrets) | Zero external dependencies | Skip, or paste screenshots / stats |
+| **Apple Notes** (`notes`) | Bundled `scripts/collect_local.py` local read-only (skips locked & sensitive folders) | Built into macOS (permission prompt) | Skip, or paste selected notes into chat |
+| **Browser History** (`browser`) | Bundled `scripts/collect_local.py` copies SQLite to temp file before read-only domain/hour stats (Chrome/Arc/Edge/Brave/Safari) | Zero external dependencies | Simply leave unchecked |
+| **GitHub** (`github`) | Bundled `scripts/collect_local.py` via official GitHub CLI (`gh`) read-only GraphQL | `brew install gh` (Win: `winget install GitHub.cli`) → `gh auth login` | Skip, or send your GitHub heatmap screenshot + top repos |
+| **Feishu / Lark** (`feishu`) | Official [`@larksuite/cli`](https://github.com/larksuite/cli) (`lark-cli`) read-only calendar/docs/meetings/tasks summary | `npm install -g @larksuite/cli@latest` → `lark-cli config init` → `lark-cli auth login --recommend` (optional skills: `npx skills@latest add larksuite/cli`) | Skip, or paste key projects / screenshots into chat |
+| **WeChat Moments & Chats** (`wechat`) | **Default: screenshot/text import (no tool needed!).**<br>Optional advanced: third-party [`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills) local DB parser | Not installed by default; opt-in manual install only after risk review: `npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault` | ⭐ **Recommended default**: send long screenshots / selected posts / copied text directly to the agent |
+| **Apple Health** (`apple_health`) | Bundled `scripts/collect_local.py` streaming offline parser for official iPhone `export.zip` | Zero external dependencies | Skip, or share Apple Health summary screenshots |
+| **Weibo / Bilibili / Douban / WeRead / NetEase Music** | Read-only extraction via **any browser automation tool already available** in your agent environment (never forces a specific browser, never asks for passwords) | None required | ⭐ **Zero-tool fallback**: share app recap screenshots, playlist/bookmark screenshots, or copied text |
+| **YouTube** (`youtube`) | Google Takeout `watch-history.json`, or existing logged-in browser read-only | None required | Skip, or share history/subscription screenshots |
+| **Offline Memories** (`manual`) | Freeform stories, photos & clips added in Stage 3 | Zero dependencies | — |
+| **Optional `ffmpeg`** | Only for generating the bonus 9:16 MP4 highlight reel (**not required** for HTML or PNG/GIF export) | `brew install ffmpeg` | Skip cleanly; HTML & PNG/GIF export work without it |
+
+> **Simple rule**: Uncomfortable with any source or tool? Just leave it unchecked—or feed screenshots, copied text, or official exports directly to your agent.
 
 ---
 
-## Quick Verification
+## What Gets Generated?
 
-All bundled helper scripts run on pure Python 3 standard library:
+Once enough opted-in slices are collected, the agent produces a cohesive, art-directed package (never a dull Markdown summary or white-box slide deck):
+
+1. **A Standalone Offline Interactive Cinema HTML (`runs/<YEAR>/dist/index.html`)**
+   - **Damped Single-Stage Scroll Engine**: tailored separately for desktop widescreen and mobile screens;
+   - **Continuous Real-Photo Cinema River**: Act 01 deep generative particle opening + Acts 02–Finale each anchored on a unique, non-colliding shallow-DOF user photo backdrop, paired with a default-muted click-free ambient Web Audio soundtrack;
+   - **High-Craft Interactive Acts** (dynamically composed from your opted-in sources): dual-platform native Feishu client, Bilibili anti-collision danmaku theater + 365-day energy bar, light-mode WeChat Moments vertical feed, native Weibo feed, deep-space procedural 3D ray-shaded AI planets, seamless 3D S-curve 35mm film strip, brushed-metal Hi-Fi turntable, mechanical watch + cross-source late-night timeline, real 52×7 GitHub heatmap, 2K shutter-gaze pause, and offline interactive vector map;
+   - **De-AI Editorial Copy**: verified via `scripts/check_copy.py` (0 hard violations).
+2. **Built-in Full-Chapter PNG & Calm GIF Export Studio (Pure Canvas 2D, Zero OS Permissions)**
+   - Multi-select any chapters and switch between **Portrait (`3:4` / `9:16`)** and **Landscape (`16:9`)** with true dual-orientation reflow;
+   - Built-in zero-dependency pure-JS **GIF89a encoder** with rock-steady static backdrops and calm **`4.8s–6.0s` cinematic foreground motion** synced 1:1 with the live preview;
+   - **Mobile / Feishu / WeChat Save Ready**: outputs real `data:image/...` Data URIs and auto-opens an unobstructed full-screen long-press save lightbox on mobile, plus clipboard image copy and Web Share API support.
+3. **Optional Cloud Publish**
+   - Preview locally first; when satisfied, optionally publish to **Feishu Miaoda** (with per-app isolated asset upload & CORS-safe Canvas export) or static hosting such as GitHub Pages / Cloudflare Pages.
+
+👉 Try a real finished output here: [Live Interactive Demo](https://my.feishu.cn/page/XfPEm0rpSdoZTHa1zOsc3qsDnEf)
+
+---
+
+## Privacy, Risks & Disclaimer
+
+- **Local-First, Opt-In Only**: No data source is enabled by default. All collected slices, photos, and outputs stay locally under `runs/<YEAR>/` (only `inspiration_hub.py` fetches public SpaceDesign catalog metadata, with automatic offline fallback). Payment and banking bills are excluded by default.
+- **Tool & Third-Party Risks**:
+  - Official CLIs (`gh`, `@larksuite/cli`) require your explicit OAuth authorization; browser reads run strictly read-only on already signed-in tabs and never ask for plaintext passwords.
+  - Third-party local WeChat database parsers (such as `yichen-wechat-local-vault`) involve reading encrypted local databases and elevated system permissions, carrying privacy, platform risk-control, and client-version compatibility risks. **Screenshots/copied text are strongly recommended by default, and no decryption tool is ever installed silently.**
+- **Review Before Publishing**: Before making any hosted link public (e.g., on Feishu Miaoda or GitHub Pages), carefully review every act and exported card to ensure no private personal/colleague details, addresses, or confidential work data remain.
+- **Disclaimer**: This repository is provided **"AS IS"** under the [MIT License](./LICENSE). Users choose which data sources to include, which third-party CLIs/skills to install or authorize, and whether to publish generated pages at their own discretion and risk. Authors and contributors assume no liability for account restrictions, third-party tool issues, or unintended data disclosure.
+
+---
+
+## Repository Structure & Quick Verification
+
+```text
+what-i-did-this-year/
+├── SKILL.md                            # Main skill entrypoint & 5-stage protocol (v3.2)
+├── README.md / README_EN.md            # Bilingual documentation
+├── LICENSE / NOTICE.md                 # MIT License & third-party catalog attribution
+├── references/                         # Data sources, schema, de-AI rules, native blueprints, craft & export specs
+├── scripts/                            # 7 pure Python 3 stdlib scripts
+└── examples/demo-story.json            # Fictional demo dataset (zero real personal data)
+```
 
 ```bash
 python3 scripts/check_copy.py --story examples/demo-story.json --text
 python3 scripts/render_html.py --story examples/demo-story.json --out /tmp/demo-year.html
 ```
-
----
-
-## License & Notice
-
-- Code and skill specifications are licensed under the [MIT License](./LICENSE).
-- Public design catalog metadata referenced by the inspiration hub is attributed in [NOTICE.md](./NOTICE.md).

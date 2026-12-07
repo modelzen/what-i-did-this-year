@@ -291,9 +291,12 @@ def check_feishu() -> Dict[str, Any]:
         return {
             "status": "NEED_INSTALL",
             "risk": "low_official_cli",
-            "detail": "未安装飞书 CLI (lark-cli)（用于只读拉取日历/文档/协作摘要，需飞书账号 OAuth 登录）",
-            "action": "先向用户说明需安装 lark-cli 并做飞书 OAuth 授权，经同意后再引导安装与 `lark-cli auth login`",
-            "fallback": "不想装 CLI？直接发今年关键项目/日程清单或飞书截图即可",
+            "detail": "未安装官方飞书 CLI (@larksuite/cli / lark-cli)（用于只读拉取日历/文档/协作摘要，需飞书账号 OAuth 登录）",
+            "action": (
+                "经用户同意后安装：npm install -g @larksuite/cli@latest && lark-cli config init && lark-cli auth login --recommend"
+                "（官方仓库 https://github.com/larksuite/cli ；可选装飞书 Skills：npx skills@latest add larksuite/cli）"
+            ),
+            "fallback": "不想装 CLI？可不选此源，或直接发今年关键项目/日程清单、飞书截图给 Agent",
         }
     r = run_quick(["lark-cli", "auth", "status"], timeout=6)
     if r["ok"] and ("appId" in r["out"] or "user" in r["out"].lower() or "ok" in r["out"].lower()):
@@ -341,9 +344,12 @@ def check_wechat() -> Dict[str, Any]:
     return {
         "status": "MANUAL_PREFERRED",
         "risk": "high_caution_if_local_db",
-        "detail": "微信无官方只读导出接口；第三方本地数据库解密工具（如 local-vault 类）配置复杂且有一定隐私/风控风险，严禁静默安装",
-        "action": "⭐ 强烈推荐零风险做法：让用户直接把今年想放进总结的朋友圈长截图、单条截图或文案发给 Agent（想晒哪条发哪条）",
-        "fallback": "直接发朋友圈长截图或复制文案（0 依赖、0 风险）",
+        "detail": "微信无官方只读导出接口；第三方本地数据库解密 Skill（如 mcncarl/yichen-skills 的 yichen-wechat-local-vault）配置复杂且有一定隐私/风控风险，严禁静默安装",
+        "action": (
+            "⭐ 强烈推荐零风险做法：让用户直接把想放进总结的朋友圈长截图/单条截图或复制文案发给 Agent（或直接不选此源）；"
+            "仅当进阶用户明确知悉风险并主动要求时，才提供手动安装命令：npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault"
+        ),
+        "fallback": "直接发朋友圈长截图或复制文案，或跳过此源（0 依赖、0 风险）",
     }
 
 

@@ -20,8 +20,8 @@
 | **`notes`**（Apple 备忘录） | macOS 原生，无需装软件；首次需点「允许控制备忘录」弹窗 | 🟢 **低风险**：纯本机只读，自动跳过上锁笔记与疑似密码/证件夹 | 手动复制几篇想展示的年度备忘录发给 Agent |
 | **`browser`**（浏览器历史） | 无外部依赖（先复制 SQLite 副本再只读，不锁浏览器；Safari 需完全磁盘访问否则自动跳过） | 🟢 **低风险**：纯本机只读统计域占比与高峰时段，不上传外部 | 跳过此源即可 |
 | **`github`** | 官方 GitHub CLI（`gh`，Mac 可 `brew install gh`，Win 可 `winget install GitHub.cli`）+ `gh auth login` | 🟡 **低风险（需官方登录）**：GitHub 官方开源工具，仅调用只读 GraphQL 查询年度贡献 | 打开你的 GitHub 主页截图贡献热力图 + 列出最满意的 2–3 个项目发给 Agent |
-| **`feishu`**（飞书） | 飞书 CLI（`lark-cli`）+ 飞书用户 OAuth 授权（`lark-cli auth login`） | 🟡 **低风险（需官方 OAuth）**：只读拉取日历/文档/任务/脱敏摘要；注意工作内容脱敏 | 手动发年度飞书日程/文档清单或年终复盘要点给 Agent |
-| **`wechat`**（微信 / 朋友圈） | **首选无需装任何工具！**<br>（进阶可选：`yichen-wechat-local-vault` 等本地解密 Skill） | 🟠 **特别提示（含风险与复杂度）**：本地微信数据库解密工具涉及读取本机加密库与复杂权限配置，有一定安全/风控与版本兼容风险，**切勿未经提示静默安装！** | ⭐ **强烈推荐默认方案**：直接把今年想展示的**朋友圈长截图 / 单条截图 / 精选文案**发给 Agent（0 风险、0 配置、隐私 100% 自己把控！） |
+| **`feishu`**（飞书） | 官方飞书 CLI [`@larksuite/cli`](https://github.com/larksuite/cli)：`npm install -g @larksuite/cli@latest` → `lark-cli config init` → `lark-cli auth login --recommend`（可选装配套 Skills：`npx skills@latest add larksuite/cli`） | 🟡 **低风险（需官方 OAuth）**：只读拉取日历/文档/任务/脱敏摘要；注意工作内容与同事姓名脱敏 | 不选此源，或手动发今年关键项目/日程清单、飞书截图或复盘要点给 Agent |
+| **`wechat`**（微信 / 朋友圈） | **默认无需装任何工具！**<br>（进阶自愿可选：[`mcncarl/yichen-skills`](https://github.com/mcncarl/yichen-skills) 中的 `yichen-wechat-local-vault`，安装命令：`npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault`） | 🟠 **较高风险提示（进阶本地解库）**：第三方微信本地数据库解密工具涉及读取本机加密库与复杂系统权限，存在隐私/账号风控与版本兼容风险，**严禁未经用户明确确认静默安装！** | ⭐ **强烈推荐默认方案**：直接把今年想展示的**朋友圈长截图 / 单条截图 / 复制文案**发给 Agent（0 安装、0 风险、隐私完全自己把控）；不想纳入也可直接不选 |
 | **`apple_health`**（iPhone 健康） | 无需装任何软件（iPhone 原生导出 `export.zip` AirDrop 传电脑，纯 Python 流式只读） | 🟢 **低风险**：苹果系统官方导出包，全程离线本机解析 | 直接发 iPhone 健康 App 的年度步数/运动/睡眠总结截图 |
 | **`weibo` / `bilibili` / `douban` / `weread` / `netease`** | 使用当前环境**任意可用的已登录浏览器控制工具**只读抓取（不索要账号密码、不强制装特定浏览器） | 🟡 **中低风险（登录态只读）**：仅在用户自己已登录的浏览器里只读浏览本年记录，不做点赞/发帖等写操作；严禁索要明文密码 | ⭐ **零依赖万能替代**：直接把各 App 的「年度报告截图 / 歌单红心截图 / 收藏夹或主页长截图」发给 Agent，Agent 识图一样能做出高质量分幕！ |
 | **`youtube`** | 无需装软件：推荐 **Google Takeout** 官方导出 `watch-history.json`（或任意已登录浏览器只读） | 🟢 **低风险**：Google 官方数据导出 | 发 YouTube 观看记录/订阅频道截图 |
@@ -55,15 +55,26 @@
 - 需官方 `gh` CLI 并登录（安装前先告知用户）；通过单次只读 GraphQL 拉取目标年份每日贡献日历、commit/PR/Review 与活跃仓库。若用户不想装 `gh`，发主页热力图截图 + 代表仓库说明即可。
 
 ### 6. 飞书（`feishu`）
-- 需官方 `lark-cli` 并完成用户 OAuth 授权（安装与登录前先明确说明）；若用户本机已装并已登录直接复用。
+- **依赖与安装**（仅在用户勾选飞书且同意安装时引导，绝不静默安装）：
+  ```bash
+  # 官方仓库：https://github.com/larksuite/cli
+  npm install -g @larksuite/cli@latest
+  lark-cli config init
+  lark-cli auth login --recommend
+  # 可选：安装官方飞书 Agent Skills（含日历/文档/IM/妙搭发布能力）
+  npx skills@latest add larksuite/cli
+  ```
+- 若用户本机已装并已登录直接复用；若不想装 CLI，可让用户直接发今年关键项目清单、飞书截图或年终复盘要点。
 - 只读采集日历/会议密度、文档里程碑、任务/OKR 与脱敏协作摘要，写入 `runs/<YEAR>/raw/feishu.jsonl`；严格脱敏同事真名与商业机密。
 
 ### 7. 微信聊天与朋友圈（`wechat`）—— **重点安全说明**
 - **⭐ 方案 A（强烈推荐默认 · 零风险零折腾）**：
-  - 主动建议用户：**「微信本地数据库读取工具操作较复杂且存在一定隐私/风控风险，最稳妥的方式是你直接打开微信朋友圈，把今年想放进总结的几条动态截成长图（或单条截图、复制文案）发给我，我想看哪条就收哪条，零风险！」**
+  - 主动建议用户：**「微信本地数据库读取工具操作较复杂且存在一定隐私/风控风险，最稳妥的方式是你直接打开微信朋友圈，把今年想放进总结的几条动态截成长图（或单条截图、复制文案）发给我，想晒哪条收哪条，零风险！」**
   - Agent 通过多模态识图提取日期、正文、配图与互动摘要，归一化写入 `runs/<YEAR>/raw/wechat.jsonl`；如果用户提供了单张原图，直接用于朋友圈实拍展示。
-- **🟠 方案 B（仅进阶用户自愿明确要求时才使用）**：
-  - 若用户本机**已经自行安装**并明确信任本地微信读取 Skill（如 `yichen-wechat-local-vault`），**仍必须先当面提醒风险（涉及本地加密数据库读取、操作复杂、历史缓存可能不全）并等用户明确确认**，再只读抽取本人目标年份朋友圈与高层活跃统计，绝不复制明文库/密钥/wxid 进项目目录，绝不静默帮用户下载安装解密类工具！
+- **🟠 方案 B（仅进阶用户知悉风险并明确主动要求时使用）**：
+  - 若用户本机已自行安装 [`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills)（安装命令：`npx skills@latest add mcncarl/yichen-skills --skill yichen-wechat-local-vault`），或明确表示愿意自行承担风险并主动要求安装：
+    1. **必须先当面提醒风险**（涉及本机微信加密数据库读取、密钥提取与复杂权限配置，存在隐私/账号风控与微信版本兼容风险）；
+    2. 取得用户明确同意后再按其说明初始化并**仅作只读查询**，抽取本人目标年份朋友圈与高层活跃统计，绝不复制明文库/密钥/wxid 进项目目录，绝不静默代装！
 
 ### 8. iPhone 健康（`apple_health`）
 - **采集脚本**：`collect_local.py --sources apple_health --health-zip <path>`

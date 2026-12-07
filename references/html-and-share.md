@@ -121,14 +121,20 @@
    - 复制本页链接按钮在妙搭 iframe 内优先提取 `document.referrer.split('?')[0]`（干净的 `my.feishu.cn/page/...`），而非带过期 `sso_token` 的内嵌运行时域名。
 
 ### 4. 终章与分享页「固定开源同款入口」规范（强制保留，不可省略！）
-为了让大家看到任意一份分享出去的年度长卷或导出的终章画报后，都能知道从哪里做出同样效果的专属年度长卷，**每一份由本 Skill 生成的作品都必须固定包含以下克制雅致的开源同款铭牌（Colophon）**：
-1. **终章主页面（Finale 底部）**：在终章操作按钮与寄语下方，放置一条与全站电影质感融合的轻量半透明磨砂铭牌（**严禁做成刺眼广告横幅**）：
-   - 引导文案：`想做一份你的同款年度电影长卷？`
-   - 可点击开源地址：`https://github.com/modelzen/what-i-did-this-year`（`target="_blank" rel="noopener noreferrer"`）
-   - 安装命令 + 一键复制按钮：`npx skills@latest add modelzen/what-i-did-this-year`
-2. **导出台底部 & 终章导出画报（PNG / GIF）**：
-   - 在导出台底部留一行细字署名链接；
-   - 在终章篇章（Finale / Pass）导出的高清 PNG 与 GIF 画布底部（横版右下、竖版卡片正下方安全区内）固定印上一条克制档案风落款：`同款开源 Skill · github.com/modelzen/what-i-did-this-year` 与 `npx skills@latest add modelzen/what-i-did-this-year`，确保只转发图片/动图到朋友圈或社媒时也能完整传达制作方式。
+为了让大家看到任意一份分享出去的年度长卷或导出的终章画报后，都能一眼知道从哪里做出同样效果的专属年度长卷，**每一份由本 Skill 生成的作品都必须固定包含以下独立边缘区开源同款入口**：
+1. **终章主页面 — 独立非正文边缘区（严禁埋进正文按钮堆里！）**：
+   - **桌面端（`>= 960px`）**：放在终章幕的**右下角非正文区域**（`position: absolute; right: 26px; bottom: 22px; z-index: 12;`，与居中个人主舞台保持明确留白、零重叠），暖金细描边深色磨砂玻璃卡片，视觉层级清晰一眼可见；
+   - **手机端（`< 960px`）**：固定在终章幕的**最底部非正文边缘栏**（`position: absolute; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom));`），同时给终章容器底部预留 `padding-bottom: calc(108px + env(safe-area-inset-bottom))` 并把手机端主操作按钮收紧为单行，确保在 `390×720`（飞书内嵌视口）与 `390×844` 下均**与正文零重叠、零裁切**（移动端 `#toast` 需上移至 `bottom: calc(114px + env(safe-area-inset-bottom))` 避免挡住底栏）；
+   - **必备元素**：标题 `想做一份你的同款年度电影长卷？` + 仓库短址 `github.com/modelzen/what-i-did-this-year` + 3 枚清晰按钮：**`前往 GitHub ↗`**（暖金主按钮）、**`复制链接`**、**`复制 npx 命令`**（`npx skills@latest add modelzen/what-i-did-this-year`）。
+2. **外链沙箱防拦截机制（必做！飞书妙搭真机踩坑结论）**：
+   - 飞书妙搭生产环境外层 iframe 强制设置了 `sandbox="allow-scripts allow-same-origin"`（**不包含 `allow-popups` 与 `allow-top-navigation`**），但明确放行 `allow="clipboard-write *"`；因此裸写 `<a href="https://github.com/..." target="_blank">` 在妙搭页面内点击会**被浏览器静默拦截、毫无反应**！
+   - **标准双端兼容点击逻辑**：
+     1. 拦截点击事件，先同步尝试 `const w = window.open(SKILL_URL, '_blank');`（**注意**：严禁在第 3 参数里传 `'noopener,noreferrer'`，否则即使独立浏览器成功弹出新页也会返回 `null`！成功后再用 `try { w.opener = null; } catch {}` 隔离 opener）；
+     2. 独立浏览器（本地 HTML / Vercel / GitHub Pages）下 `w` 非空 → **直接弹出 GitHub 新标签页**；
+     3. 若 `!w || w.closed`（命中飞书妙搭沙箱或弹窗拦截器）→ **立即在当前点击手势帧内调用剪贴板复制 `https://github.com/modelzen/what-i-did-this-year`（`navigator.clipboard.writeText` + `textarea/execCommand` 双兜底）**，并**立即弹出毛玻璃指引浮层（`#skillSheetModal`）**，明确告知「已自动复制 GitHub 仓库地址（当前页面在飞书妙搭内嵌沙箱中，浏览器不允许直接弹出外部网页），粘贴到浏览器即可打开」，同时提供可点选/一键复制的仓库 URL 与 `npx skills@latest add modelzen/what-i-did-this-year` 输入框。
+3. **导出台底部 & 终章导出画报（PNG / GIF）**：
+   - 在导出台底部留一行署名链接（绑定同一个 `openExternalSkillRepo` 处理器，附带 `复制 npx 命令` 胶囊按钮）；
+   - 在终章篇章（Finale / Pass）导出的高清 PNG 与 GIF 画布底部（横版右下、竖版卡片正下方安全区内）固定印上一条档案风落款：`同款开源 Skill · github.com/modelzen/what-i-did-this-year` 与 `npx skills@latest add modelzen/what-i-did-this-year`，确保只转发图片/动图到朋友圈或社媒时也能完整传达制作方式。
 
 ### 5. 进阶附赠（本机 `ffmpeg` 生成）：15–25 秒 `1080×1920` 竖屏年度快剪 MP4
 - 由 `optimize_media.py --make-reel` 在本机直接合成，自动将精选照片与高光短视频片段拼成 `runs/<YEAR>/dist/share-reel.mp4`。

@@ -686,7 +686,49 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   /* Finale Map & Persona */
   .finale {
-    padding: 44px 22px 32px;
+    position: relative;
+    padding: 44px 22px 132px;
+  }
+  .finale-skill-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 18px;
+    z-index: 60;
+    width: 372px;
+    max-width: calc(100vw - 24px);
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(14, 16, 24, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(212, 163, 89, 0.52);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    text-align: left;
+    font-size: 12px;
+    color: rgba(242, 239, 233, 0.9);
+  }
+  .fsd-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .fsd-btn {
+    flex: 1; padding: 7px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08); color: #F2EFE9; font-size: 11px; font-weight: 700;
+    text-decoration: none; text-align: center; cursor: pointer; white-space: nowrap;
+  }
+  .fsd-btn.primary {
+    flex: 1.25; border-color: rgba(212,163,89,0.85);
+    background: linear-gradient(135deg, #FDE68A, #D4A359); color: #161513; font-weight: 900;
+  }
+  @media (max-width: 959px) {
+    .finale-skill-dock { left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); width: auto; max-width: none; }
+  }
+  #skillFallbackModal {
+    position: fixed; inset: 0; z-index: 999; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(6, 8, 14, 0.78); backdrop-filter: blur(12px);
+  }
+  #skillFallbackModal.open { display: flex; }
+  .sfm-box {
+    width: min(500px, 94vw); padding: 18px; border-radius: 16px;
+    background: #131622; border: 1px solid rgba(212,163,89,0.5); color: #F2EFE9; text-align: left;
   }
   .finale-map-box {
     margin: 18px 0;
@@ -1666,20 +1708,67 @@ function renderStory() {
         <button class="btn-primary" id="openShareMainBtn">生成朋友圈 9:16 高清分享卡</button>
         ${fin.share_reel_available ? `<a class="btn-secondary" href="${esc(fin.share_reel)}" download>保存年度竖屏短视频（MP4）</a>` : ''}
       </div>
-      <div style="margin:20px auto 0;max-width:460px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,163,89,0.32);text-align:left;font-size:12px;line-height:1.55;color:rgba(242,239,233,0.85);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-          <span style="font-weight:700;">想做一份你的同款年度长卷？</span>
-          <a href="https://github.com/modelzen/what-i-did-this-year" target="_blank" rel="noopener noreferrer" style="color:#D4A359;text-decoration:none;border-bottom:1px solid rgba(212,163,89,0.45);font-family:Menlo,monospace;font-size:11px;">modelzen/what-i-did-this-year ↗</a>
+    </section>
+    <aside class="finale-skill-dock" aria-label="同款开源 Skill">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-weight:800;color:#FFFFFF;">想做一份你的同款年度长卷？</span>
+        <span style="font-family:Menlo,monospace;font-size:9.5px;padding:2px 7px;border-radius:999px;border:1px solid rgba(212,163,89,0.5);color:#FDE68A;">OPEN SKILL</span>
+      </div>
+      <div style="margin-top:4px;font-family:Menlo,monospace;font-size:10.5px;color:rgba(242,239,233,0.72);">github.com/modelzen/what-i-did-this-year</div>
+      <div class="fsd-actions">
+        <a class="fsd-btn primary" id="openSkillRepoBtn" href="https://github.com/modelzen/what-i-did-this-year" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a>
+        <button type="button" class="fsd-btn" id="copySkillUrlBtn">复制链接</button>
+        <button type="button" class="fsd-btn" id="copySkillCmdBtn">复制 npx 命令</button>
+      </div>
+    </aside>
+    <div id="skillFallbackModal" role="dialog" aria-modal="true" aria-label="开源 Skill 地址与安装命令">
+      <div class="sfm-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <strong style="font-size:15px;color:#FDE68A;">已自动复制 GitHub 仓库地址</strong>
+          <button type="button" id="sfmCloseBtn" style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;border-radius:999px;width:28px;height:28px;cursor:pointer;">×</button>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.1);">
-          <code style="font-family:Menlo,monospace;font-size:11px;color:#F2EFE9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">npx skills@latest add modelzen/what-i-did-this-year</code>
-          <button type="button" onclick="(function(b){var c='npx skills@latest add modelzen/what-i-did-this-year';if(navigator.clipboard)navigator.clipboard.writeText(c);b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1600);})(this)" style="padding:3px 9px;border-radius:6px;border:1px solid rgba(212,163,89,0.5);background:rgba(212,163,89,0.16);color:#D4A359;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">复制</button>
+        <p style="margin:0 0 12px;font-size:12px;line-height:1.55;color:rgba(242,239,233,0.78);">当前页面运行在禁止弹窗的内嵌沙箱（如飞书妙搭）中。地址已自动复制，粘贴到浏览器即可打开；也可复制下方命令安装到 AI Agent。</p>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input readonly value="https://github.com/modelzen/what-i-did-this-year" style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:#fff;font-family:Menlo,monospace;font-size:11px;" />
+          <button type="button" class="fsd-btn" style="flex:0 0 auto;border-radius:8px;" id="sfmCopyUrl">复制链接</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input readonly value="npx skills@latest add modelzen/what-i-did-this-year" style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:#fff;font-family:Menlo,monospace;font-size:11px;" />
+          <button type="button" class="fsd-btn" style="flex:0 0 auto;border-radius:8px;" id="sfmCopyCmd">复制命令</button>
         </div>
       </div>
-    </section>
+    </div>
   `);
 
   mount.innerHTML = parts.join('');
+  (function bindSkillDock(){
+    const U = 'https://github.com/modelzen/what-i-did-this-year';
+    const C = 'npx skills@latest add modelzen/what-i-did-this-year';
+    const copy = async (t) => {
+      try { if (navigator.clipboard) { await navigator.clipboard.writeText(t); return; } } catch {}
+      const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    };
+    const modal = document.getElementById('skillFallbackModal');
+    const openBtn = document.getElementById('openSkillRepoBtn');
+    if (openBtn) openBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      let w = null;
+      try { w = window.open(U, '_blank'); if (w) w.opener = null; } catch {}
+      if (!w || w.closed) { await copy(U); if (modal) modal.classList.add('open'); }
+    });
+    const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTimeout(() => { b.textContent = o; }, 1600); };
+    const uBtn = document.getElementById('copySkillUrlBtn');
+    if (uBtn) uBtn.addEventListener('click', async () => { await copy(U); flash(uBtn, '已复制'); });
+    const cBtn = document.getElementById('copySkillCmdBtn');
+    if (cBtn) cBtn.addEventListener('click', async () => { await copy(C); flash(cBtn, '已复制'); });
+    const sClose = document.getElementById('sfmCloseBtn');
+    if (sClose && modal) sClose.addEventListener('click', () => modal.classList.remove('open'));
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    const sU = document.getElementById('sfmCopyUrl');
+    if (sU) sU.addEventListener('click', async () => { await copy(U); flash(sU, '已复制'); });
+    const sC = document.getElementById('sfmCopyCmd');
+    if (sC) sC.addEventListener('click', async () => { await copy(C); flash(sC, '已复制'); });
+  })();
   renderHeatmap();
   renderFinaleMap(uniqueCities);
   bindInteractions();
